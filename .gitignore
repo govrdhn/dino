@@ -1,0 +1,22 @@
+# Compiled binaries and object files
+*.o
+*.out
+*.exe
+dino
+build/
+bin/
+
+# Debug & profiling artifacts
+*.dSYM/
+*.gcda
+*.gcno
+*.gcov
+core
+vgcore.*
+debug.log
+
+# Language server & editor caches
+.cache/
+compile_commands.json
+*.swp
+*~
