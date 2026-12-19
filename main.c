@@ -25,8 +25,37 @@ void handle_signal_interrupt(int signal) {
   printf("Program interrupted by signal %d\n", signal);
 }
 
+void enter_alternate_screen() {
+  printf("\033[?1049h\033[H");
+  fflush(stdout);
+}
+
+void exit_alternate_screen() {
+  printf("\033[?1049l");
+  fflush(stdout);
+}
+
+void hide_cursor() {
+  printf("\033[?25l");
+  fflush(stdout);
+}
+
+void show_cursor() {
+  printf("\033[?25h");
+  fflush(stdout);
+}
+
 int main() {
   turn_off_echo_and_canonical_mode();
   signal(SIGINT, handle_signal_interrupt);
   atexit(restore_termios_config);
+
+  enter_alternate_screen();
+  hide_cursor();
+
+  sleep(3);
+
+  exit_alternate_screen();
+  show_cursor();
+  return 0;
 }
