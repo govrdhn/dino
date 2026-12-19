@@ -17,6 +17,8 @@ void turn_off_echo_and_canonical_mode() {
   tcgetattr(STDIN_FILENO, &orignal);
   raw = orignal;
   raw.c_lflag = raw.c_lflag & (~(ICANON | ECHO));
+  raw.c_cc[VMIN] = 0;
+  raw.c_cc[VTIME] = 0;
   tcsetattr(STDIN_FILENO, TCSAFLUSH, &raw);
 }
 
@@ -53,7 +55,13 @@ int main() {
   enter_alternate_screen();
   hide_cursor();
 
-  sleep(3);
+  char ch;
+  int i = 0;
+  while (ch != 'q') {
+    read(STDIN_FILENO, &ch, 1);
+    printf("%d\n", i);
+    i++;
+  }
 
   exit_alternate_screen();
   show_cursor();
